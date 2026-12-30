@@ -4,9 +4,9 @@ public class HelloWorld {
 
         System.out.println("Hello World!");
 
-        System.out.println("Jenkins Build Automation");
+        System.out.println("Automatic Jenkins Build");
 
-        System.out.println("Java Project Compiled Successfully!");
+        System.out.println("New Changes Detected!");
 
     }
 }
