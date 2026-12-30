@@ -2,22 +2,29 @@ pipeline {
 
     agent any
 
-    tools {
-        jdk 'JDK21'
-        maven 'Maven'
-    }
-
     stages {
 
-        stage('Build') {
+        stage('Check Java') {
             steps {
-                echo 'Starting Java Build'
+                bat 'java -version'
+            }
+        }
+
+        stage('Check Maven') {
+            steps {
+                bat 'mvn -version'
+            }
+        }
+
+        stage('Build Java Project') {
+            steps {
+                echo 'Starting Java Project Compilation'
 
                 bat 'mvn clean compile'
             }
         }
 
-        stage('Success') {
+        stage('Build Success') {
             steps {
                 echo 'Java Project Compiled Successfully!'
             }
